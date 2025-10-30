@@ -1,0 +1,153 @@
+<html>
+
+<body>
+  <h1>Finding the Third Largest Element in the Array</h1>
+  <input type="number" id="arrayLength" placeholder="Enter array length">
+  <input type="button" onclick="getArrayInput()" value="Enter Array">
+  <div id="arrayInput"></div>
+  <input type="button" onclick="findThirdLargest()" value="Find Third Largest">
+  <p id="result"></p>
+  <script>
+    let arrayLength;
+    let arrayInput;
+
+    function getArrayInput() {
+      arrayLength = parseInt(document.getElementById('arrayLength').value);//5 
+      arrayInput = [];
+      let html = '';
+      for (let i = 0; i < arrayLength; i++) {
+        html += `Enter element ${i + 1}: <input type="number" id="element${i}"><br>`;
+      }
+      document.getElementById('arrayInput').innerHTML = html;  // 
+    }
+
+    function findThirdLargest() {
+      for (let i = 0; i < arrayLength; i++) {
+        arrayInput[i] = parseInt(document.getElementById(`element${i}`).value);
+      }
+      let largest, secondLargest, thirdLargest;
+      if (arrayInput[0] > arrayInput[1] && arrayInput[0] > arrayInput[2]) {
+        largest = arrayInput[0];
+        if (arrayInput[1] > arrayInput[2]) {
+          secondLargest = arrayInput[1];
+          thirdLargest = arrayInput[2];
+        } else {
+          secondLargest = arrayInput[2];
+          thirdLargest = arrayInput[1];
+        }
+      } else if (arrayInput[1] > arrayInput[0] && arrayInput[1] > arrayInput[2]) {
+        largest = arrayInput[1];
+        if (arrayInput[0] > arrayInput[2]) {
+          secondLargest = arrayInput[0];
+          thirdLargest = arrayInput[2];
+        } else {
+          secondLargest = arrayInput[2];
+          thirdLargest = arrayInput[0];
+        }
+      } else {
+        largest = arrayInput[2];
+        if (arrayInput[0] > arrayInput[1]) {
+          secondLargest = arrayInput[0];
+          thirdLargest = arrayInput[1];
+        } else {
+          secondLargest = arrayInput[1];
+          thirdLargest = arrayInput[0];
+        }
+      }
+      for (let i = 3; i < arrayLength; i++) {
+        if (arrayInput[i] > largest) {
+          thirdLargest = secondLargest;
+          secondLargest = largest;
+          largest = arrayInput[i];
+        } else if (arrayInput[i] > secondLargest) {
+          thirdLargest = secondLargest;
+          secondLargest = arrayInput[i];
+        } else if (arrayInput[i] > thirdLargest) {
+          thirdLargest = arrayInput[i];
+        }
+      }
+
+      document.getElementById('result').innerHTML = `Third Largest: ${thirdLargest}`;
+    } 
+  </script>
+
+  <h1>Find the longest words in a sentence </h1>
+  <input type="text" id="sentenceInput" placeholder="Enter a sentence">
+  <input type="button" onclick="findLongestWords()" value="Find Longest Words">
+  <p id="longestWordsResult"></p>
+  <script>
+    function findLongestWords() {
+      const sentence = document.getElementById('sentenceInput').value;
+      const words = sentence.split(' ');
+      let maxLength = 0;
+      let longestWords = [];
+
+      for (let word of words) {
+        if (word.length > maxLength) {
+          maxLength = word.length;
+          longestWords = [word];
+        }
+      }
+
+      document.getElementById('longestWordsResult').innerHTML = `Longest Words: ${longestWords}`;
+    }
+  </script>
+<h1>Find the duplicate and the missing number from the array</h1>
+<input type="number" id="arrayLengthx" placeholder="Enter array length">
+<input type="button" onclick="getArray()" value="Enter Array">
+<div id="arrayInputx"></div>
+<input type="button" onclick="findDupMiss()" value="Find Duplicate and Missing">
+<p id="result1"></p>
+
+<script>
+    let arrayLengthx;
+    let arrayInputX;
+
+    function getArray() {
+        arrayLengthx = parseInt(document.getElementById('arrayLengthx').value);
+        arrayInputX = [];
+        let html = '';
+        for (let i = 0; i < arrayLengthx; i++) {
+            html += `Enter element ${i + 1}: <input type="number" id="element${i}"><br>`;
+        }
+        document.getElementById('arrayInputx').innerHTML = html;  
+    } 
+
+    function findDupMiss() {
+        // First, populate the array with actual values from input fields
+        arrayInputX = [];
+        for (let i = 0; i < arrayLengthx; i++) {
+            let element = parseInt(document.getElementById(`element${i}`).value);
+            arrayInputX.push(element);
+        }
+
+        let duplicate = 0;
+        let missing = 0;
+
+        // Find duplicate and missing numbers (assuming array should contain 1 to n)
+        for (let i = 1; i <= arrayLengthx; i++) {
+            let count = 0;
+            
+            // Count how many times number i appears in the array
+            for (let j = 0; j < arrayLengthx; j++) {
+                if (arrayInputX[j] === i) {
+                    count++;
+                }
+            }
+            
+            // If count > 1, it's the duplicate
+            if (count > 1) {
+                duplicate = i;
+            }
+            
+            // If count === 0, it's the missing number
+            if (count === 0) {
+                missing = i;
+            }
+        }
+        
+        document.getElementById('result1').innerHTML = `Duplicate: ${duplicate}, Missing: ${missing}`;
+    }
+</script>
+  </body > 
+</html >
